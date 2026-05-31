@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* MedFlow design tokens — Clinical Precision */
+:root {
+  /* Surfaces */
+  --background: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF0F4;
+
+  /* Borders */
+  --border: #DDE1E9;
+  --input: #DDE1E9;
+
+  /* Text */
+  --foreground: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+
+  /* Brand */
+  --primary: #0F62FE;
+  --primary-foreground: #FFFFFF;
+  --accent: #0F62FE;
+  --accent-hover: #0043CE;
+  --accent-foreground: #FFFFFF;
+
+  /* Semantic */
+  --success: #0DA36B;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  /* Components */
+  --card: #FFFFFF;
+  --card-foreground: #111827;
+  --popover: #FFFFFF;
+  --popover-foreground: #111827;
+  --secondary: #EEF0F4;
+  --secondary-foreground: #111827;
+  --muted: #EEF0F4;
+  --muted-foreground: #6B7280;
+  --ring: #0F62FE;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #0F62FE;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EEF0F4;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #DDE1E9;
+  --sidebar-ring: #0F62FE;
+
+  /* Charts */
+  --chart-1: #0F62FE;
+  --chart-2: #0DA36B;
+  --chart-3: #F59E0B;
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* IBM Plex Mono for clinical data */
+.font-mono {
+  font-family: var(--font-mono), 'Courier New', monospace;
+}
+
+/* Focus ring — 2px accent, 2px offset */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+}
+
+/* Status badge base */
+.badge-pill {
+  @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Table row hover with left accent border */
+.table-row-hover {
+  @apply hover:bg-bg-subtle relative;
+}
+.table-row-hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background 150ms ease;
+}
+.table-row-hover:hover::before {
+  background: var(--accent);
+}
+
+/* ── Login / Auth ──────────────────────────────────────────────────────────── */
+
+/* Left dark panel */
+.login-panel-left {
+  background-color: var(--foreground);
+}
+
+/* Logo wordmark on dark bg */
+.login-logo-text {
+  color: var(--bg-surface);
+}
+
+/* Tagline on dark bg */
+.login-tagline {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Feature list items */
+.login-feature-list {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Feature check badge */
+.login-check-badge {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Right white panel */
+.login-panel-right {
+  background-color: var(--bg-surface);
+}
+
+/* Subheading */
+.login-subheading {
+  color: var(--text-secondary);
+}
+
+/* Remember-device label */
+.login-remember-label {
+  color: var(--text-secondary);
+}
+
+/* Show/hide password toggle */
+.login-eye-toggle {
+  color: var(--text-muted);
+}
+
+/* Error alert box */
+.login-error-box {
+  background-color: rgba(220, 38, 38, 0.06);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  color: var(--danger);
+}
+
+/* Demo credentials callout */
+.login-demo-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* Demo box heading */
+.login-demo-heading {
+  color: var(--foreground);
+}
+
+/* Demo code tokens */
+.login-demo-code {
+  color: var(--primary);
+}
+
+/* Demo muted label */
+.login-demo-muted {
+  color: var(--text-muted);
+}
+
+/* Checkbox accent */
+.login-checkbox {
+  accent-color: var(--primary);
+}
